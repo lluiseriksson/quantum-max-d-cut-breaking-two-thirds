@@ -24,7 +24,8 @@
 
 \title{\textbf{Breaking $2/3$ for Quantum Max-$3$-Cut, Exact $SU(d)$ Complete Bipartite Spectra, and the Local-Block Barrier for $\liminf_{d\to\infty}\alpha_d > 1/2$}}
 
-\author{Eriksson Research Lab (Autonomous Mathematical Discovery Program)\\
+\author{Lluis Eriksson\\
+Independent Researcher, \"Ostersund, Sweden\\
 \texttt{https://airr.science}}
 \date{December 10, 2026}
 
@@ -39,10 +40,10 @@ First, we break the natural $2/3$ barrier for Quantum Max-$3$-Cut, establishing 
 \]
 for all positively weighted graphs (improving \cite{CJK23} by $+0.298$ and \cite{ARR4367} by $+0.04116$, and absorbing SDP solver tolerance within the certified positive margin). The algorithm couples the level-$1$ $SU(d)$ Lie-algebra Gram SDP with a self-contained Jucys--Murphy fractional star-monogamy constraint ($\SDP_{\mathrm{Star}}^{(d)}$), evaluates the Frieze--Jerrum $3$-cut rounding probability via an integral-free closed-form Plackett identity
 \[
-P_{\mathrm{same}}^{(3)}(t) \;=\; \frac{1}{3} + \frac{3}{4\pi}\bigl(\arcsin(t) + \arcsin(t/2)\bigr) + \frac{3}{4\pi^2}\Bigl(\bigl(\arcsin(t)\bigr)^2 - \bigl(\arcsin(t/2)\bigr)^2\Bigr),
+P_{\mathrm{same}}^{(3)}(t) \;=\; \frac{1}{3} + \frac{3}{4\pi}\bigl(\arcsin(t) + \arcsin(t/2)\bigr) + \frac{3}{4\pi\cdot\pi}\bigl(\arcsin(t)\cdot\arcsin(t) - \arcsin(t/2)\cdot\arcsin(t/2)\bigr),
 \]
 proves strict concavity of $E_{\mathrm{FJ}}^{(3)}$ across the entire SDP domain via exact derivative bounds over six dyadic subintervals, and hybridizes it with a universal chord-safe $SU(d)$-invariant block construction in the hook Specht module $S^{(2,1^{d-1})}=\sgn\otimes\std(S_{d+1})$ applied to a half-integral fractional $2$-matching decomposition ($M_A/M_B$).
-Second, the same $S^{(2,1^{d-1})}$ construction yields a purely combinatorial $O(n^3)$ approximation ratio $\alpha_4 \ge 5/8 = 0.625$ for Quantum Max-$4$-Cut (improving \cite{CJK23} at $0.383$ and \cite{ARR4367} at $63/104 \approx 0.6058$).
+Second, the same $S^{(2,1^{d-1})}$ construction yields a purely combinatorial $O(n^3)$ approximation ratio $\alpha_4 \ge 5/8 = 0.625$ for Quantum Max-$4$-Cut (improving \cite{CJK23} at $0.383$ and \cite{ARR4367} at $63/104 \approx 0.6058$; see Section~1 for comparison with the concurrent working paper \cite{ARR48JM}).
 Third, we establish a \emph{Local-Block Barrier} for certifying $\liminf_{d\to\infty}\alpha_d > 1/2$ via block-factorized states against $\SDP_{\mathrm{Star}}^{(d)}$: on any $(d-1)$-regular graph of girth $>k$, $\SDP_{\mathrm{Star}}^{(d)}(G)=|E|$ (witnessed by $X=I-(d-1)^{-1}A_G\succeq 0$), whereas \emph{every} block-factorized state with block sizes $\le k$ attains energy at most $(\frac{1}{2}+\frac{1}{d-1})|E|$, and every size-$\le d$ Slater-block state attains at most $(\frac{1}{2}+\frac{1}{2d}+\frac{1}{d^2})|E|$; conversely, on graphs of bounded arboricity $a$ (with arbitrary vertex degrees), size-$\le d$ Slater blocks unconditionally achieve $\liminf_{d\to\infty}\alpha_d(G)\ge \frac{1}{2}+\frac{1}{4a}>\frac{1}{2}$ (and $\ge \frac{3}{4}-\frac{1}{4d}$ on all forests).
 Fourth, we determine exact complete bipartite $SU(d)$ spectra beyond stars: we prove $\mathrm{GL}(3)$ rigidity $\OPT^{(3)}(K_{a,b})\le (ab+\max(a,b))/2$ and $\OPT^{(3)}(K_{m,m})=\OPT^{(2)}(K_{m,m})=m(m+1)/2$ for all $m\ge 1$, together with the exact all-$d$ balanced law $\OPT^{(d)}(K_{d-1,d-1})=\lceil \frac{3}{4}(d-1)^2\rceil$ for all $d\ge 2$.
 All rational density matrices, Machin $\pi$ enclosures, exact derivative concavity intervals, cycle decompositions, and algebraic identities are dual-certified by an AST-audited zero-float stdlib Python verifier and a standalone \texttt{Init}-only Lean~4.36.0 library (\texttt{0 sorry}, \texttt{0 Lean.ofReduceBool}, public MIT repository with passing CI), with all explicit rational certificates printed in Appendix~\ref{app:certs}.
@@ -82,6 +83,8 @@ Girth $>k$ vs.\ $\SDP_{\mathrm{Star}}^{(d)}$ & Open (OP1) & $\mathbf{\le \frac{1
 \end{tabular}
 \end{table}
 
+\paragraph{Concurrent independent work.} Concurrently with this work, the independent AIRR working paper \cite{ARR48JM} also derived the hook-irrep graph-Laplacian duality for $S^{(2,1^{d-1})}$, achieved $\alpha_3 \ge 2/3$ (zero-SDP) and $\alpha_3 \ge 0.671$ (hybrid SDP) by incorporating an additional $(2,2,1)$-irrep $C_5$ state, established all-$d\ge 4$ hook-block ratios including $197/312 \approx 0.6314$ for $d=4$, and determined $\OPT^{(d)}(K_{d,d})$. The present paper independently proves $\alpha_3 \ge 67079/100000 > 2/3$ (with axiom-free Lean~4 certification of the exact six-subinterval Plackett derivative concavity proof and minimax vertices) and contributes three disjoint structural results not contained in \cite{ARR48JM}: (i) complete $\mathrm{GL}(3)$ bipartite rigidity $\OPT^{(3)}(K_{a,b})\le (ab+\max(a,b))/2$ and $\OPT^{(3)}(K_{m,m})=m(m+1)/2$ for all $a,b,m\ge 1$ (Theorem~\ref{thm:bipartite}(a)), (ii) the exact all-$d$ law $\OPT^{(d)}(K_{d-1,d-1})=\lceil\frac{3}{4}(d-1)^2\rceil$ (Theorem~\ref{thm:bipartite}(b)), and (iii) the high-girth Local-Block Barrier against $\SDP_{\mathrm{Star}}^{(d)}$ paired with the positive Arboricity Dichotomy (Theorem~\ref{thm:barrier}).
+
 \begin{theorem}[Breaking $2/3$ for Quantum Max-$3$-Cut]\label{thm:alpha3}
 There is a randomized polynomial-time algorithm that, given any positively weighted graph $G=(V,E,w)$, outputs a classical description of a quantum state $\rho$ on $(\mathbb{C}^3)^{\otimes V}$ (either a classical product state or a tensor product of $SU(3)$-invariant blocks of size $\le 4$) satisfying
 \[
@@ -89,7 +92,7 @@ There is a randomized polynomial-time algorithm that, given any positively weigh
 \]
 \end{theorem}
 
-\begin{theorem}[New Combinatorial Record for Quantum Max-$4$-Cut]\label{thm:alpha4}
+\begin{theorem}[Purely Combinatorial $5/8$ Approximation for Quantum Max-$4$-Cut]\label{thm:alpha4}
 There is a randomized $O(n^3)$-time combinatorial algorithm (requiring no SDP) that outputs a tensor product of $SU(4)$-invariant blocks of size $\le 5$ satisfying
 \[
 \mathbb{E}\bigl[\Tr(H^{(4)}(G)\rho)\bigr] \;\ge\; \frac{5}{8}\,\OPT^{(4)}(G) \;=\; 0.625\,\OPT^{(4)}(G).
@@ -188,11 +191,11 @@ E_{\mathrm{FJ}}^{(d)}(t) \;=\; \frac{1 - P_{\mathrm{same}}^{(d)}(t)}{2},
 \begin{proposition}[Closed-Form Plackett Evaluation and Strict Concavity for $d=3$]\label{prop:plackett}
 For all $t\in [-1, 1]$,
 \begin{equation}\label{eq:psame3}
-P_{\mathrm{same}}^{(3)}(t) \;=\; \frac{1}{3} + \frac{3}{4\pi}\bigl(\arcsin(t) + \arcsin(t/2)\bigr) + \frac{3}{4\pi^2}\bigl(\arcsin(t)\cdot\arcsin(t) - \arcsin(t/2)\cdot\arcsin(t/2)\bigr).
+P_{\mathrm{same}}^{(3)}(t) \;=\; \frac{1}{3} + \frac{3}{4\pi}\bigl(\arcsin(t) + \arcsin(t/2)\bigr) + \frac{3}{4\pi\cdot\pi}\bigl(\arcsin(t)\cdot\arcsin(t) - \arcsin(t/2)\cdot\arcsin(t/2)\bigr).
 \end{equation}
-Here both squared arcsines carry unit coefficient inside the parentheses (with overall prefactor $3/(4\pi^2)$). As immediate consistency checks, $P_{\mathrm{same}}^{(3)}(0)=\frac{1}{3}$ and $P_{\mathrm{same}}^{(3)}(1)=\frac{1}{3}+\frac{3}{4\pi}(\frac{\pi}{2}+\frac{\pi}{6})+\frac{3}{4\pi^2}(\frac{\pi^2}{4}-\frac{\pi^2}{36})=\frac{1}{3}+\frac{1}{2}+\frac{1}{6}=1$. At $t=-1/2$, the Frieze--Jerrum $3$-cut constant admits the closed form
+Here both squared arcsines carry unit coefficient inside the parentheses (with overall prefactor $3/(4\pi\cdot\pi)$). As immediate consistency checks, $P_{\mathrm{same}}^{(3)}(0)=\frac{1}{3}$ and $P_{\mathrm{same}}^{(3)}(1)=\frac{1}{3}+\frac{3}{4\pi}(\frac{\pi}{2}+\frac{\pi}{6})+\frac{3}{4\pi\cdot\pi}(\frac{\pi^2}{4}-\frac{\pi^2}{36})=\frac{1}{3}+\frac{1}{2}+\frac{1}{6}=1$. At $t=-1/2$, the Frieze--Jerrum $3$-cut constant admits the closed form
 \[
-\alpha_{\mathrm{FJ}}(3) \;=\; 1 - P_{\mathrm{same}}^{(3)}\!\left(-\frac{1}{2}\right) \;=\; \frac{37}{48} + \frac{3}{4\pi}\arcsin\!\left(\frac{1}{4}\right) + \frac{3}{4\pi^2}\Bigl(\arcsin\!\left(\frac{1}{4}\right)\Bigr)^2 \;\approx\; 0.8360081146.
+\alpha_{\mathrm{FJ}}(3) \;=\; 1 - P_{\mathrm{same}}^{(3)}\!\left(-\frac{1}{2}\right) \;=\; \frac{37}{48} + \frac{3}{4\pi}\arcsin\!\left(\frac{1}{4}\right) + \frac{3}{4\pi\cdot\pi}\bigl(\arcsin(1/4)\cdot\arcsin(1/4)\bigr) \;\approx\; 0.8360081146.
 \]
 Furthermore, $P_{\mathrm{same}}^{(3)}(t)$ is strictly convex on $[-1/2,1/4]$; consequently, $h\mapsto E_{\mathrm{FJ}}^{(3)}\bigl(\frac{1-3h}{4}\bigr)$ is strictly concave on $[0,1]$.
 \end{proposition}
@@ -285,7 +288,7 @@ Consider the fractional simple $2$-matching linear program
 \[
 W_2^{\mathrm{frac}}(G) \;:=\; \max\Bigl\{\sum_{e\in E} w_e x_e \;:\; 0\le x_e\le 1,\;\; \sum_{e\ni v} x_e \le 2\;\;\forall v\in V\Bigr\}.
 \]
-By Balinski's and Edmonds' theorem (e.g.\ \cite[Theorem~30.2]{Schrijver03}), every extreme point $x^*$ of this polytope is \emph{half-integral}, $x^*_e\in \{0,\frac{1}{2},1\}$, and can be found in $O(n^3)$ time. Setting $E_1:=\{e:x^*_e=1\}$ and $E_{1/2}:=\{e:x^*_e=\frac{1}{2}\}$, the subgraph $E_{1/2}$ is a vertex-disjoint union of odd cycles $O_1,\dots,O_r$ of lengths $L_j=2k_j+1\ge 3$; because $\sum_{e\ni v} x^*_e\le 2$ and every vertex $v\in V(O_j)$ has two incident edges of weight $\frac{1}{2}$ in $O_j$, every vertex $v\in V(O_j)$ has degree \emph{at most} $1$ in $E_1$, and every vertex $v\notin \bigcup_j V(O_j)$ has degree $\le 2$ in $E_1$.
+By Balinski's theorem for capacitated fractional $b$-matchings (\cite[Theorem~30.2]{Schrijver03}, applied to the capacitated polytope $\{x:0\le x_e\le 1,\;\sum_{e\ni v}x_e\le 2\}$), every extreme point $x^*$ is \emph{half-integral}, $x^*_e\in \{0,\frac{1}{2},1\}$, and can be found in $O(n^3)$ time. Indeed, let $E_{\mathrm{frac}}:=\{e:0<x^*_e<1\}$. Because every edge in $E_1:=\{e:x^*_e=1\}$ is fixed at its upper capacity $1$, the residual degree capacities $b'(v):=2-\deg_{E_1}(v)\in\{0,1,2\}$ are integers; any even cycle or maximal fractional path between two degree-$1$ (or non-tight) endpoints in $E_{\mathrm{frac}}$ would admit an alternating $\pm\varepsilon$ feasible perturbation contradicting extremality, and a degree-$\ge 3$ vertex in $E_{\mathrm{frac}}$ would leave two odd cycles connected by a path admitting a $\pm\varepsilon/\pm 2\varepsilon$ perturbation. Thus every connected component of $E_{\mathrm{frac}}$ is a single vertex-disjoint odd cycle $O_j$ of length $L_j=2k_j+1\ge 3$ with $x^*_e=1/2$ on all $e\in O_j$ (so $E_{\mathrm{frac}}=E_{1/2}$), every vertex $v\in V(O_j)$ has $\deg_{E_1}(v)\le 1$ (since $2\cdot\frac{1}{2}+\deg_{E_1}(v)\le 2$), and every vertex $v\notin\bigcup_j V(O_j)$ has $\deg_{E_1}(v)\le 2$.
 
 \begin{lemma}[$M_A/M_B$ Decomposition and $6/7$ Simple $2$-Matching Integrality]\label{lem:mamb}
 Given any half-integral extreme point $x^*=(E_1,E_{1/2})$:
@@ -321,14 +324,14 @@ For $d=4$ and any cycle $C_L$ ($L\ge 3$), the equivalent Slater capture (surplus
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:alpha4}]
-Solve the fractional $2$-matching LP to get a half-integral extreme point $x^*$. Applying Lemma~\ref{lem:cycles}(b) to $M_A$ with probability $p=\frac{9}{10}$ and to $M_B$ with probability $1-p=\frac{1}{10}$, every edge $e$ achieves expected surplus at least $\frac{5}{8}\cdot\frac{3}{5}\,x^*_e$:
+Solve the fractional $2$-matching LP to get a half-integral extreme point $x^*$. Applying Lemma~\ref{lem:cycles}(b) to $M_A$ with probability $p=9/10$ and to $M_B$ with probability $1-p=1/10$, every edge $e$ achieves expected surplus at least $(5/8)\cdot(3/5)\,x^*_e$:
 \begin{itemize}
-\item $e\in E_1$ ($x^*_e=1$): $\ge \frac{9}{10}\cdot \frac{2}{3}=\frac{3}{5}$.
-\item $e\in O_3=K_3$ ($x^*_e=\frac{1}{2}$): $\ge 2\bigl(\frac{9}{10}\cdot\frac{1}{3}\cdot\frac{2}{3}+\frac{1}{10}\cdot 1\bigr)=\frac{3}{5}$.
-\item $e\in O_5=C_5$ ($x^*_e=\frac{1}{2}$): $\ge 2\bigl(\frac{9}{10}\cdot\frac{2}{5}\cdot\frac{2}{3}+\frac{1}{10}\cdot\frac{97}{125}\bigr)=\frac{794}{1250}>\frac{3}{5}$.
-\item $e\in O_{2k+1}$ ($k\ge 3$, $x^*_e=\frac{1}{2}$): $\ge 2\bigl(\frac{9}{10}\cdot\frac{3}{7}\cdot\frac{2}{3}+\frac{1}{10}\cdot\frac{2}{3}\bigr)=\frac{68}{105}>\frac{3}{5}$.
+\item $e\in E_1$ ($x^*_e=1$): $\ge (9/10)\cdot(2/3) = 18/30 = 3/5$.
+\item $e\in O_3=K_3$ ($x^*_e=1/2$): $\ge 2\bigl((9/10)\cdot(1/3)\cdot(2/3)+(1/10)\cdot 1\bigr) = 2(2/10 + 1/10) = 3/5$.
+\item $e\in O_5=C_5$ ($x^*_e=1/2$): $\ge 2\bigl((9/10)\cdot(2/5)\cdot(2/3)+(1/10)\cdot(97/125)\bigr) = 794/1250 > 3/5$.
+\item $e\in O_{2k+1}$ ($k\ge 3$, $x^*_e=1/2$): $\ge 2\bigl((9/10)\cdot(3/7)\cdot(2/3)+(1/10)\cdot(2/3)\bigr) = 68/105 > 3/5$.
 \end{itemize}
-Thus $\mathbb{E}[\Tr(H^{(4)}(G)\rho)]\ge \frac{3}{8}W(G)+\frac{5}{8}\cdot\frac{3}{5}W_2^{\mathrm{frac}}(G)$. Since scaling any fractional $3$-matching by $\frac{2}{3}$ gives a fractional $2$-matching, $W_2^{\mathrm{frac}}(G)\ge \frac{2}{3}W_3^{\mathrm{frac}}(G)$, whence $\mathbb{E}[\Tr(H^{(4)}(G)\rho)] \ge \frac{3}{8}W(G) + \frac{1}{4}W_3^{\mathrm{frac}}(G)$. Comparing with star monogamy $\OPT^{(4)}(G)\le \frac{1}{2}W(G)+\frac{1}{2}W_3^{\mathrm{frac}}(G)$ and $0\le W_3^{\mathrm{frac}}(G)\le W(G)$ yields $\frac{\frac{3}{8}W+\frac{1}{4}X}{\frac{1}{2}W+\frac{1}{2}X}\ge \min(\frac{3}{4},\frac{5}{8})=\frac{5}{8}$.
+Thus $\mathbb{E}[\Tr(H^{(4)}(G)\rho)]\ge (3/8)W(G)+(5/8)\cdot(3/5)W_2^{\mathrm{frac}}(G) = (3/8)W(G)+(3/8)W_2^{\mathrm{frac}}(G)$. Since scaling any fractional $3$-matching by $2/3$ gives a fractional $2$-matching, $W_2^{\mathrm{frac}}(G)\ge (2/3)W_3^{\mathrm{frac}}(G)$, whence $\mathbb{E}[\Tr(H^{(4)}(G)\rho)] \ge (3/8)W(G) + (1/4)W_3^{\mathrm{frac}}(G)$. Comparing with star monogamy $\OPT^{(4)}(G)\le (1/2)W(G)+(1/2)W_3^{\mathrm{frac}}(G)$ and $0\le W_3^{\mathrm{frac}}(G)\le W(G)$ yields $\frac{(3/8)W+(1/4)X}{(1/2)W+(1/2)X}\ge \min(3/4,\,5/8)=5/8$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:alpha3}]
@@ -347,7 +350,7 @@ where $(X^*,h^*,y^*)$ is an optimal solution of $\SDP_{\mathrm{Star}}^{(3)}(G)$ 
 \[
 F(h) \;:=\; \lambda\, E_{\mathrm{FJ}}^{(3)}\!\left(\frac{1-3h}{4}\right) + (1-\lambda)\!\left(\frac{1}{3}+\frac{4}{11}\max(0,2h-1)\right) - \alpha_3 h, \qquad \alpha_3 := \frac{67079}{100000}.
 \]
-By Proposition~\ref{prop:plackett}, $E_{\mathrm{FJ}}^{(3)}\bigl(\frac{1-3h}{4}\bigr)$ is strictly concave on $[0,1]$, while $\max(0,2h-1)$ is affine on $[0,\frac{1}{2}]$ and affine on $[\frac{1}{2},1]$. Therefore $F(h)$ is strictly concave on $[0,\frac{1}{2}]$ and strictly concave on $[\frac{1}{2},1]$, so $F(h)\ge 0$ on all $h\in [0,1]$ iff $F(0)\ge 0$, $F(\frac{1}{2})\ge 0$, and $F(1)\ge 0$. Using the zero-float Machin--Maclaurin rational lower bounds certified in Appendix~\ref{app:certs} ($E_{\mathrm{FJ}}^{(3)}(1/4)\ge \frac{286382}{10^6}$, $E_{\mathrm{FJ}}^{(3)}(-1/8)\ge \frac{355310}{10^6}$, $E_{\mathrm{FJ}}^{(3)}(-1/2)\ge \frac{418004}{10^6}$), exact integer arithmetic verifies $F(0)>0.3289$, $F(\frac{1}{2})>6.2\times 10^{-7}>0$, and $F(1)>1.5\times 10^{-6}>0$. Summing $w_e F(h^*_e)\ge 0$ over $e\in E$ yields $\mathbb{E}[\Tr(H^{(3)}(G)\rho)] \ge (\alpha_3 + 6.2\times 10^{-7})\,\SDP_{\mathrm{Star}}^{(3)}(G)$ at an exact SDP optimum (since $\SDP_{\mathrm{Star}}^{(3)}(G)\le W(G)$). Because the maximally mixed state $(I/3)^{\otimes n}$ is feasible for \eqref{eq:sdp_star}, we have $\SDP_{\mathrm{Star}}^{(3)}(G)\ge \frac{1}{3}W(G)$. Solving $\SDP_{\mathrm{Star}}^{(3)}(G)$ in polynomial time to additive error $\varepsilon_{\mathrm{SDP}}\le 10^{-7} W(G) \le 3\times 10^{-7}\,\SDP_{\mathrm{Star}}^{(3)}(G)$ (via interior-point methods) therefore absorbs the solver tolerance completely within the $6.2\times 10^{-7}$ relative slack, preserving the exact unconditional guarantee $\mathbb{E}[\Tr(H^{(3)}(G)\rho)] \ge \frac{67079}{100000}\,\OPT^{(3)}(G)$ (Figure~\ref{fig:alpha3}). Note that for any sampled state, its exact energy is computable in $O(|E|)$ time via Theorem~\ref{thm:specht_master}, so standard repetition achieves $(\alpha_3-\varepsilon)\OPT^{(3)}(G)$ with high probability.
+By Proposition~\ref{prop:plackett}, $E_{\mathrm{FJ}}^{(3)}\bigl(\frac{1-3h}{4}\bigr)$ is strictly concave on $[0,1]$, while $\max(0,2h-1)$ is affine on $[0,\frac{1}{2}]$ and affine on $[\frac{1}{2},1]$. Therefore $F(h)$ is strictly concave on $[0,\frac{1}{2}]$ and strictly concave on $[\frac{1}{2},1]$, so $F(h)\ge 0$ on all $h\in [0,1]$ iff $F(0)\ge 0$, $F(\frac{1}{2})\ge 0$, and $F(1)\ge 0$. Using the zero-float Machin--Maclaurin rational lower bounds certified in Appendix~\ref{app:certs} ($E_{\mathrm{FJ}}^{(3)}(1/4)\ge \frac{286382}{10^6}$, $E_{\mathrm{FJ}}^{(3)}(-1/8)\ge \frac{355310}{10^6}$, $E_{\mathrm{FJ}}^{(3)}(-1/2)\ge \frac{418004}{10^6}$), exact integer arithmetic verifies $F(0)>0.3289$, $F(\frac{1}{2})>6.2\times 10^{-7}>0$, and $F(1)>1.5\times 10^{-6}>0$. Summing $w_e F(h^*_e)\ge 0$ over $e\in E$ yields $\mathbb{E}[\Tr(H^{(3)}(G)\rho)] \ge (\alpha_3 + 6.2\times 10^{-7})\,\SDP_{\mathrm{Star}}^{(3)}(G)$ at an exact SDP optimum (since $\SDP_{\mathrm{Star}}^{(3)}(G)\le W(G)$). Because the maximally mixed state $(I/3)^{\otimes n}$ is strictly interior feasible for \eqref{eq:sdp_star} (with $X=I_n\succ 0$, $h_e=1/3$, $y_e=0$, satisfying all box and star inequalities with strict slack), we have $\SDP_{\mathrm{Star}}^{(3)}(G)\ge \frac{1}{3}W(G)$, and standard polynomial-time interior-point methods (taking $\mathrm{poly}(n,\log(1/\delta))$ iterations) return a strictly feasible iterate $(\tilde X, \tilde h, \tilde y)$ with $\tilde X\succ 0$ (admitting an exact Cholesky factorization), exact unit diagonal $\tilde X_{uu}=1$, exact box/star feasibility, and objective within additive error $\delta W(G)$ of $\SDP_{\mathrm{Star}}^{(3)}(G)$ (equivalently, any $\delta$-approximately feasible iterate is restored to exact strict feasibility via convex combination $(1-\eta)(\tilde X,\tilde h,\tilde y)+\eta(I_n,\frac{1}{3}\mathbf{1},\mathbf{0})$ with $\eta=O(n\delta)$, perturbing the objective by $O(n\delta)W(G)$). Choosing $\delta$ so that the total additive objective loss is at most $10^{-7}W(G)\le 3\times 10^{-7}\,\SDP_{\mathrm{Star}}^{(3)}(G)$ absorbs all solver and feasibility-restoration tolerances inside the $6.2\times 10^{-7}$ relative slack, preserving the exact unconditional guarantee $\mathbb{E}[\Tr(H^{(3)}(G)\rho)] \ge \frac{67079}{100000}\,\OPT^{(3)}(G)$ (Figure~\ref{fig:alpha3}). Note that for any sampled state, its exact energy is computable in $O(|E|)$ time via Theorem~\ref{thm:specht_master}, so standard repetition achieves $(\alpha_3-\varepsilon)\OPT^{(3)}(G)$ with high probability.
 \end{proof}
 
 \begin{remark}[Limits of the Hybrid SDP Method and Integrality Gap]
@@ -403,7 +406,11 @@ where $\lambda'$ denotes the conjugate partition (column lengths). Because $S^\m
 \end{equation}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bipartite}(a) ($\mathrm{GL}(3)$ Rigidity on $K_{a,b}$ and $K_{m,m}$)]
-Let $u=(u_1,u_2,u_3)\vdash a$, $v=(v_1,v_2,v_3)\vdash b$, and $\lambda=(\lambda_1,\lambda_2,\lambda_3)\vdash a+b$ satisfy $c^\lambda_{u,v}>0$. Tensoring with $\det^{-u_3}\otimes \det^{-v_3}$ in $\mathrm{GL}(3)$ replaces $(u,v,\lambda)$ by the $2$-row partitions $u'=(u_1-u_3, u_2-u_3, 0)\vdash m_u:=a-3u_3$ and $v'=(v_1-v_3, v_2-v_3, 0)\vdash m_v:=b-3v_3$, and $\lambda'=\lambda-(u_3+v_3, u_3+v_3, u_3+v_3)\vdash m_u+m_v$, with $c^{\lambda'}_{u',v'}=c^\lambda_{u,v}>0$. Direct expansion of \eqref{eq:casimir} gives
+Let $u=(u_1,u_2,u_3)\vdash a$, $v=(v_1,v_2,v_3)\vdash b$, and $\lambda=(\lambda_1,\lambda_2,\lambda_3)\vdash a+b$ satisfy $c^\lambda_{u,v}>0$. Tensoring with $\det^{-u_3}\otimes \det^{-v_3}$ in $\mathrm{GL}(3)$ replaces $(u,v,\lambda)$ by the $2$-row partitions $u'=(u_1-u_3, u_2-u_3, 0)\vdash m_u:=a-3u_3$ and $v'=(v_1-v_3, v_2-v_3, 0)\vdash m_v:=b-3v_3$, and $\lambda'=\lambda-(u_3+v_3, u_3+v_3, u_3+v_3)\vdash m_u+m_v$, with $c^{\lambda'}_{u',v'}=c^\lambda_{u,v}>0$. To evaluate the shift explicitly from \eqref{eq:casimir}, observe that shifting any $3$-row partition $\mu=(\mu'_1+k,\mu'_2+k,k)$ by a constant $k$ changes $c(\mu)=\frac{1}{2}\sum_{i=1}^3 \mu_i(\mu_i-2i+1)$ by
+\[
+c(\mu)-c(\mu') \;=\; \frac{1}{2}\sum_{i=1}^3\bigl(2k\mu'_i + k^2 + k(1-2i)\bigr) \;=\; k|\mu'| + \frac{3}{2}k^2 - 3k.
+\]
+Applying this identity with $(k_u,|\mu'|)=(u_3,m_u)$, $(k_v,|\nu'|)=(v_3,m_v)$, and $(k_\lambda,|\lambda'|)=(u_3+v_3, m_u+m_v)$, the linear $-3k$ terms cancel identically ($-3u_3-3v_3+3(u_3+v_3)=0$) and we obtain
 \[
 c(u)+c(v)-c(\lambda) \;=\; c(u')+c(v')-c(\lambda') - u_3 m_v - v_3 m_u - 3 u_3 v_3 \;\le\; c(u')+c(v')-c(\lambda').
 \]
@@ -556,7 +563,8 @@ $k$ & $[u_L, u_R]$ & $a_{L,\mathrm{lo}}\cdot 10^6$ & $a_{R2,\mathrm{hi}}\cdot 10
 \bibitem{AGM20} A.~Anshu, D.~Gosset, and K.~Morenz, \emph{Beyond product state approximations for a quantum analogue of Max Cut}, TQC 2020, LIPIcs \textbf{158}, 7:1--7:15 (2020).
 \bibitem{CJK23} C.~Carlson, Z.~Jorquera, A.~Kolla, S.~Kordonowy, and S.~Wayland, \emph{Approximation algorithms for Quantum Max-$d$-Cut}, arXiv:2309.10957 (2023).
 \bibitem{ES63} P.~Erd\H{o}s and H.~Sachs, \emph{Regul\"are Graphen gegebener Taillenweite mit minimaler Knotenzahl}, Wiss.\ Z.\ Martin-Luther-Univ.\ Halle-Wittenberg Math.-Natur.\ Reihe \textbf{12} (1963), 251--257.
-\bibitem{ARR4367} Eriksson Research Lab, \emph{Breaking the $1/2$ Barrier for Quantum Max-$d$-Cut for All $d\ge 3$ via Jucys--Murphy Star Monogamy and $SU(d)$-Invariant Slater-Block Packings}, AIRR record \texttt{ARR-2026-4367SFRYCS9TP9SF}, \url{https://airr.science/papers/ARR-2026-4367SFRYCS9TP9SF/} (2026).
+\bibitem{ARR4367} L.~Eriksson, \emph{Breaking the $1/2$ Barrier for Quantum Max-$d$-Cut for All $d\ge 3$ via Jucys--Murphy Star Monogamy and $SU(d)$-Invariant Slater-Block Packings}, AIRR record \texttt{ARR-2026-4367SFRYCS9TP9SF}, \url{https://airr.science/papers/ARR-2026-4367SFRYCS9TP9SF/} (2026).
+\bibitem{ARR48JM} L.~Eriksson, \emph{Hook-Irrep Graph-Laplacian Duality for Quantum Max-$d$-Cut: Breaking $2/3$ for Qutrits, Universal All-$d\ge 3$ Improvements, and the High-Girth $b$-Matching Barrier}, AIRR working paper \texttt{ARR-2026-48JMDXQT4H8J0B0T}, \url{https://airr.science/papers/ARR-2026-48JMDXQT4H8J0B0T/} (2026).
 \bibitem{FJ97} A.~Frieze and M.~Jerrum, \emph{Improved approximation algorithms for MAX $k$-CUT and MAX BISECTION}, Algorithmica \textbf{18} (1997), 67--81.
 \bibitem{Fulton97} W.~Fulton, \emph{Young Tableaux: With Applications to Representation Theory and Geometry}, Cambridge University Press (1997).
 \bibitem{Fulton00} W.~Fulton, \emph{Eigenvalues, invariant factors, highest weights, and Schubert calculus}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{37} (2000), 209--249.
