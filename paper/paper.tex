@@ -32,20 +32,20 @@
 \maketitle
 
 \begin{abstract}
-We address three open problems for the Quantum Max-$d$-Cut problem---the maximum eigenvalue of the $SU(d)$ antiferromagnetic swap Hamiltonian $H^{(d)}(G)=\sum_{e=(u,v)\in E} w_e\,(I-\SWAP_e)/2$ on $(\mathbb{C}^d)^{\otimes V}$---posed following the recent $1/2$-barrier breakthrough (\texttt{ARR-2026-4367SFRYCS9TP9SF}, which achieved $\alpha_3\ge 17/27\approx 0.6296$ and $\alpha_d\ge (d^3-1)/(2d(d^2-d+1))=1/2+1/(2d)-O(d^{-3})$).
-First, we resolve the $d=3$ threshold question by breaking the natural $2/3$ barrier for Quantum Max-$3$-Cut, establishing an unconditional randomized polynomial-time approximation ratio
+We advance the approximation and spectral theory of the Quantum Max-$d$-Cut problem---the maximum eigenvalue of the $SU(d)$ antiferromagnetic swap Hamiltonian $H^{(d)}(G)=\sum_{e=(u,v)\in E} w_e\,(I-\SWAP_e)/2$ on $(\mathbb{C}^d)^{\otimes V}$---whose published polynomial-time baselines stand at $\approx 0.373$ for $d=3$ and $(1-1/d)/2+1/(2d^3)<1/2$ in general~\cite{CJK23} (and $17/27\approx 0.6296$, $(d^3-1)/(2d(d^2-d+1))$ in the recent AIRR preprint~\cite{ARR4367}, which posed three open problems).
+First, we break the natural $2/3$ barrier for Quantum Max-$3$-Cut, establishing an unconditional randomized polynomial-time approximation ratio
 \[
 \alpha_3 \;\ge\; \frac{67079}{100000} \;=\; 0.67079 \;>\; \frac{2}{3}
 \]
-for all positively weighted graphs (improving $17/27$ by $+0.04116$, and $0.373$ of Carlson et al.~\cite{CJK23} by $+0.298$). The algorithm couples the level-$1$ $SU(d)$ Lie-algebra Gram SDP with a self-contained Jucys--Murphy fractional star-monogamy constraint ($\SDP_{\mathrm{Star}}^{(d)}$), evaluates the Frieze--Jerrum $3$-cut rounding probability via an integral-free closed-form Plackett identity
+for all positively weighted graphs (improving \cite{CJK23} by $+0.298$ and \cite{ARR4367} by $+0.04116$, and absorbing SDP solver tolerance within the certified positive margin). The algorithm couples the level-$1$ $SU(d)$ Lie-algebra Gram SDP with a self-contained Jucys--Murphy fractional star-monogamy constraint ($\SDP_{\mathrm{Star}}^{(d)}$), evaluates the Frieze--Jerrum $3$-cut rounding probability via an integral-free closed-form Plackett identity
 \[
 P_{\mathrm{same}}^{(3)}(t) \;=\; \frac{1}{3} + \frac{3}{4\pi}\bigl(\arcsin(t) + \arcsin(t/2)\bigr) + \frac{3}{4\pi^2}\Bigl(\bigl(\arcsin(t)\bigr)^2 - \bigl(\arcsin(t/2)\bigr)^2\Bigr),
 \]
 proves strict concavity of $E_{\mathrm{FJ}}^{(3)}$ across the entire SDP domain via exact derivative bounds over six dyadic subintervals, and hybridizes it with a universal chord-safe $SU(d)$-invariant block construction in the hook Specht module $S^{(2,1^{d-1})}=\sgn\otimes\std(S_{d+1})$ applied to a half-integral fractional $2$-matching decomposition ($M_A/M_B$).
-Second, the same $S^{(2,1^{d-1})}$ construction yields a purely combinatorial $O(n^3)$ approximation ratio $\alpha_4 \ge 5/8 = 0.625$ for Quantum Max-$4$-Cut (improving $63/104 \approx 0.6058$ by $+0.01923$).
-Third, we refute the local-block / Slater-packing pathway to $\liminf_{d\to\infty}\alpha_d > 1/2$ by establishing a sharp \emph{Local-Block Barrier}: on any $(d-1)$-regular graph of girth $>k$, $\SDP_{\mathrm{Star}}^{(d)}(G)=|E|$ (witnessed by $X=I-(d-1)^{-1}A_G\succeq 0$), whereas \emph{every} block-factorized state with block sizes $\le k$ attains energy at most $(\frac{1}{2}+\frac{1}{d-1})|E|$, and every size-$\le d$ Slater-block state attains at most $(\frac{1}{2}+\frac{1}{2d}+\frac{1}{d^2})|E|$; conversely, on graphs of bounded arboricity $a$ (with arbitrary vertex degrees), size-$\le d$ Slater blocks unconditionally achieve $\liminf_{d\to\infty}\alpha_d(G)\ge \frac{1}{2}+\frac{1}{4a}>\frac{1}{2}$ (and $\ge \frac{3}{4}-\frac{1}{4d}$ on all forests).
+Second, the same $S^{(2,1^{d-1})}$ construction yields a purely combinatorial $O(n^3)$ approximation ratio $\alpha_4 \ge 5/8 = 0.625$ for Quantum Max-$4$-Cut (improving \cite{CJK23} at $0.383$ and \cite{ARR4367} at $63/104 \approx 0.6058$).
+Third, we establish a sharp \emph{Local-Block Barrier} for certifying $\liminf_{d\to\infty}\alpha_d > 1/2$ via block-factorized states against $\SDP_{\mathrm{Star}}^{(d)}$: on any $(d-1)$-regular graph of girth $>k$, $\SDP_{\mathrm{Star}}^{(d)}(G)=|E|$ (witnessed by $X=I-(d-1)^{-1}A_G\succeq 0$), whereas \emph{every} block-factorized state with block sizes $\le k$ attains energy at most $(\frac{1}{2}+\frac{1}{d-1})|E|$, and every size-$\le d$ Slater-block state attains at most $(\frac{1}{2}+\frac{1}{2d}+\frac{1}{d^2})|E|$; conversely, on graphs of bounded arboricity $a$ (with arbitrary vertex degrees), size-$\le d$ Slater blocks unconditionally achieve $\liminf_{d\to\infty}\alpha_d(G)\ge \frac{1}{2}+\frac{1}{4a}>\frac{1}{2}$ (and $\ge \frac{3}{4}-\frac{1}{4d}$ on all forests).
 Fourth, we determine exact complete bipartite $SU(d)$ spectra beyond stars: we prove $\mathrm{GL}(3)$ rigidity $\OPT^{(3)}(K_{a,b})\le (ab+\max(a,b))/2$ and $\OPT^{(3)}(K_{m,m})=\OPT^{(2)}(K_{m,m})=m(m+1)/2$ for all $m\ge 1$, together with the exact all-$d$ balanced law $\OPT^{(d)}(K_{d-1,d-1})=\lceil \frac{3}{4}(d-1)^2\rceil$ for all $d\ge 2$.
-All rational density matrices, Machin $\pi$ enclosures, exact derivative concavity intervals, cycle decompositions, and algebraic identities are dual-certified by an AST-audited zero-float stdlib Python verifier and a standalone \texttt{Init}-only Lean~4.36.0 library (\texttt{0 sorry}, \texttt{0 Lean.ofReduceBool}), with all explicit rational certificates printed in Appendix~\ref{app:certs}.
+All rational density matrices, Machin $\pi$ enclosures, exact derivative concavity intervals, cycle decompositions, and algebraic identities are dual-certified by an AST-audited zero-float stdlib Python verifier and a standalone \texttt{Init}-only Lean~4.36.0 library (\texttt{0 sorry}, \texttt{0 Lean.ofReduceBool}, public MIT repository with passing CI), with all explicit rational certificates printed in Appendix~\ref{app:certs}.
 \end{abstract}
 
 \section{Introduction and Summary of Main Results}
@@ -61,7 +61,7 @@ where $\SWAP_e(|a\rangle_u\otimes |b\rangle_v)=|b\rangle_u\otimes |a\rangle_v$. 
 \item[(OP3)] What are the exact $SU(d)$ monogamy laws and ground-state spectra beyond stars?
 \end{enumerate}
 
-We resolve (OP2) and (OP3), and we refute the local-block / Slater-packing pathway to (OP1) against $\SDP_{\mathrm{Star}}^{(d)}$ while establishing a positive arboricity dichotomy. Note why $2/3$ is an exact structural barrier for $SU(3)$-invariant block algorithms without product-state rounding: on dense complete bipartite graphs $K_{n/2,n/2}$, $\OPT^{(3)}(K_{n/2,n/2})=(\frac{1}{2}+o(1))W$, whereas any state whose single-site marginals are maximally mixed ($I/3$) achieves only $(\frac{1}{3}+o(1))W$ on cross-block edges, capping the ratio at $\frac{1/3}{1/2}=2/3$. Breaking $2/3$ therefore \emph{requires} both (i) a coupled SDP capturing product-state cuts and star monogamy simultaneously, and (ii) entangled chord-safe blocks of size $d+1$ overcoming the $C_4$ and $C_7$ bottlenecks of $\Lambda^k(\mathbb{C}^3)$ ($k\le 3$).
+We address all three questions: we break the $2/3$ threshold for $d=3$ (improving both the published $0.373$ bound of \cite{CJK23} and $17/27$ of \cite{ARR4367}, and exceeding the best known $d=2$ QMC ratio $0.614$ \cite{BBKL26}), determine exact complete bipartite $SU(d)$ spectra beyond stars, and prove a sharp local-block barrier ruling out certification of $\liminf_{d\to\infty}\alpha_d > 1/2$ by block-factorized states against $\SDP_{\mathrm{Star}}^{(d)}$ (while proving a positive arboricity dichotomy). Note why $2/3$ is an exact structural barrier for $SU(3)$-invariant block algorithms without product-state rounding: on dense complete bipartite graphs $K_{n/2,n/2}$, $\OPT^{(3)}(K_{n/2,n/2})=(\frac{1}{2}+o(1))W$, whereas any state whose single-site marginals are maximally mixed ($I/3$) achieves only $(\frac{1}{3}+o(1))W$ on cross-block edges, capping the ratio at $\frac{1/3}{1/2}=2/3$. Breaking $2/3$ therefore \emph{requires} both (i) a coupled SDP capturing product-state cuts and star monogamy simultaneously, and (ii) entangled chord-safe blocks of size $d+1$ overcoming the $C_4$ and $C_7$ bottlenecks of $\Lambda^k(\mathbb{C}^3)$ ($k\le 3$).
 
 \begin{table}[t]
 \centering
@@ -285,7 +285,7 @@ Consider the fractional simple $2$-matching linear program
 \[
 W_2^{\mathrm{frac}}(G) \;:=\; \max\Bigl\{\sum_{e\in E} w_e x_e \;:\; 0\le x_e\le 1,\;\; \sum_{e\ni v} x_e \le 2\;\;\forall v\in V\Bigr\}.
 \]
-By Balinski's and Edmonds' theorem (e.g.\ \cite[Theorem~30.2]{Schrijver03}), every extreme point $x^*$ of this polytope is \emph{half-integral}, $x^*_e\in \{0,\frac{1}{2},1\}$, and can be found in $O(n^3)$ time. Setting $E_1:=\{e:x^*_e=1\}$ and $E_{1/2}:=\{e:x^*_e=\frac{1}{2}\}$, the subgraph $E_{1/2}$ is a vertex-disjoint union of odd cycles $O_1,\dots,O_r$ of lengths $L_j=2k_j+1\ge 3$; every vertex $v\in V(O_j)$ has degree exactly $1$ in $E_1$, and every vertex $v\notin \bigcup_j V(O_j)$ has degree $\le 2$ in $E_1$.
+By Balinski's and Edmonds' theorem (e.g.\ \cite[Theorem~30.2]{Schrijver03}), every extreme point $x^*$ of this polytope is \emph{half-integral}, $x^*_e\in \{0,\frac{1}{2},1\}$, and can be found in $O(n^3)$ time. Setting $E_1:=\{e:x^*_e=1\}$ and $E_{1/2}:=\{e:x^*_e=\frac{1}{2}\}$, the subgraph $E_{1/2}$ is a vertex-disjoint union of odd cycles $O_1,\dots,O_r$ of lengths $L_j=2k_j+1\ge 3$; because $\sum_{e\ni v} x^*_e\le 2$ and every vertex $v\in V(O_j)$ has two incident edges of weight $\frac{1}{2}$ in $O_j$, every vertex $v\in V(O_j)$ has degree \emph{at most} $1$ in $E_1$, and every vertex $v\notin \bigcup_j V(O_j)$ has degree $\le 2$ in $E_1$.
 
 \begin{lemma}[$M_A/M_B$ Decomposition and $6/7$ Simple $2$-Matching Integrality]\label{lem:mamb}
 Given any half-integral extreme point $x^*=(E_1,E_{1/2})$:
@@ -347,7 +347,7 @@ where $(X^*,h^*,y^*)$ is an optimal solution of $\SDP_{\mathrm{Star}}^{(3)}(G)$ 
 \[
 F(h) \;:=\; \lambda\, E_{\mathrm{FJ}}^{(3)}\!\left(\frac{1-3h}{4}\right) + (1-\lambda)\!\left(\frac{1}{3}+\frac{4}{11}\max(0,2h-1)\right) - \alpha_3 h, \qquad \alpha_3 := \frac{67079}{100000}.
 \]
-By Proposition~\ref{prop:plackett}, $E_{\mathrm{FJ}}^{(3)}\bigl(\frac{1-3h}{4}\bigr)$ is strictly concave on $[0,1]$, while $\max(0,2h-1)$ is affine on $[0,\frac{1}{2}]$ and affine on $[\frac{1}{2},1]$. Therefore $F(h)$ is strictly concave on $[0,\frac{1}{2}]$ and strictly concave on $[\frac{1}{2},1]$, so $F(h)\ge 0$ on all $h\in [0,1]$ iff $F(0)\ge 0$, $F(\frac{1}{2})\ge 0$, and $F(1)\ge 0$. Using the zero-float Machin--Maclaurin rational lower bounds certified in Appendix~\ref{app:certs} ($E_{\mathrm{FJ}}^{(3)}(1/4)\ge \frac{286382}{10^6}$, $E_{\mathrm{FJ}}^{(3)}(-1/8)\ge \frac{355310}{10^6}$, $E_{\mathrm{FJ}}^{(3)}(-1/2)\ge \frac{418004}{10^6}$), exact integer arithmetic verifies $F(0)>0.3289$, $F(\frac{1}{2})>6.5\times 10^{-7}>0$, and $F(1)>1.5\times 10^{-6}>0$. Summing $w_e F(h^*_e)\ge 0$ over $e\in E$ completes the proof (Figure~\ref{fig:alpha3}). Note that for any sampled state, its exact energy is computable in $O(|E|)$ time via Theorem~\ref{thm:specht_master}, so standard repetition achieves $(\alpha_3-\varepsilon)\OPT^{(3)}(G)$ with high probability.
+By Proposition~\ref{prop:plackett}, $E_{\mathrm{FJ}}^{(3)}\bigl(\frac{1-3h}{4}\bigr)$ is strictly concave on $[0,1]$, while $\max(0,2h-1)$ is affine on $[0,\frac{1}{2}]$ and affine on $[\frac{1}{2},1]$. Therefore $F(h)$ is strictly concave on $[0,\frac{1}{2}]$ and strictly concave on $[\frac{1}{2},1]$, so $F(h)\ge 0$ on all $h\in [0,1]$ iff $F(0)\ge 0$, $F(\frac{1}{2})\ge 0$, and $F(1)\ge 0$. Using the zero-float Machin--Maclaurin rational lower bounds certified in Appendix~\ref{app:certs} ($E_{\mathrm{FJ}}^{(3)}(1/4)\ge \frac{286382}{10^6}$, $E_{\mathrm{FJ}}^{(3)}(-1/8)\ge \frac{355310}{10^6}$, $E_{\mathrm{FJ}}^{(3)}(-1/2)\ge \frac{418004}{10^6}$), exact integer arithmetic verifies $F(0)>0.3289$, $F(\frac{1}{2})>6.2\times 10^{-7}>0$, and $F(1)>1.5\times 10^{-6}>0$. Summing $w_e F(h^*_e)\ge 0$ over $e\in E$ yields $\mathbb{E}[\Tr(H^{(3)}(G)\rho)] \ge (\alpha_3 + 6.2\times 10^{-7})\,\SDP_{\mathrm{Star}}^{(3)}(G)$ at an exact SDP optimum (since $\SDP_{\mathrm{Star}}^{(3)}(G)\le W(G)$). Solving $\SDP_{\mathrm{Star}}^{(3)}(G)$ in polynomial time to additive error $\varepsilon_{\mathrm{SDP}}\le 10^{-7} W(G)$ (e.g.\ via interior-point methods) preserves the exact unconditional guarantee $\mathbb{E}[\Tr(H^{(3)}(G)\rho)] \ge \frac{67079}{100000}\,\OPT^{(3)}(G)$ with strictly positive remaining slack (Figure~\ref{fig:alpha3}). Note that for any sampled state, its exact energy is computable in $O(|E|)$ time via Theorem~\ref{thm:specht_master}, so standard repetition achieves $(\alpha_3-\varepsilon)\OPT^{(3)}(G)$ with high probability.
 \end{proof}
 
 \begin{remark}[Limits of the Hybrid SDP Method and Integrality Gap]
@@ -407,24 +407,25 @@ Let $u=(u_1,u_2,u_3)\vdash a$, $v=(v_1,v_2,v_3)\vdash b$, and $\lambda=(\lambda_
 \[
 c(u)+c(v)-c(\lambda) \;=\; c(u')+c(v')-c(\lambda') - u_3 m_v - v_3 m_u - 3 u_3 v_3 \;\le\; c(u')+c(v')-c(\lambda').
 \]
-It therefore suffices to prove $c(u')+c(v')-c(\lambda')\le \max(m_u,m_v)$ for any $2$-row partitions $u'=(u'_1,x,0)\vdash m_u$ and $v'=(v'_1,y,0)\vdash m_v$ with $c^{\lambda'}_{u',v'}>0$. By symmetry, assume without loss of generality $m_u\le m_v=\max(m_u,m_v)$. By Weyl's eigenvalue inequalities for $\mathrm{GL}(3)$ \cite{Fulton00}, $c^{\lambda'}_{u',v'}>0$ implies $\lambda'_1\ge \max(u'_1,v'_1)$ and $\lambda'_3\le \min(x+y,\,u'_1,\,v'_1)$. Let $r_1:=u'_1-x\ge 0$ and $p_1:=v'_1-y\ge 0$. We split into three exhaustive cases:
+It therefore suffices to prove $c(u')+c(v')-c(\lambda')\le \max(m_u,m_v)$ for any $2$-row partitions $u'=(u'_1,x,0)\vdash m_u$ and $v'=(v'_1,y,0)\vdash m_v$ with $c^{\lambda'}_{u',v'}>0$. By symmetry between $u'$ and $v'$, assume without loss of generality that $v'_1\ge u'_1$ (making \emph{no} assumption on the order of $m_u$ and $m_v$). Set $q_1:=v'_1-u'_1\ge 0$ and $r_1:=u'_1-x\ge 0$. By Weyl's eigenvalue inequalities for $\mathrm{GL}(3)$ \cite{Fulton00}, $c^{\lambda'}_{u',v'}>0$ implies $\lambda'_1\ge v'_1$ and $\lambda'_3\le \min(x+y,\,u'_1)$. We split into three exhaustive cases on $x$ and $y$:
 \begin{itemize}
-\item \textbf{Case 1 ($u'_1\ge v'_1$).} Since $u'_1+x=m_u\le m_v=v'_1+y$, we immediately get $d:=y-x\ge q_1:=u'_1-v'_1\ge 0$. Set $s:=\lambda'_1-u'_1\ge 0$ and $t:=(x+y)-\lambda'_3\ge 0$; then $\lambda'_2=v'_1-s+t$, and expanding $4\Delta_1:=4(m_v-(c(u')+c(v')-c(\lambda')))$ yields the exact identity (Lean~4: \texttt{gl3\_unequal\_case1\_nonneg})
+\item \textbf{Case I ($x\ge y$).} Set $d:=x-y\ge 0$, $s:=\lambda'_1-v'_1\ge 0$, and $t:=(x+y)-\lambda'_3\ge 0$; then $\lambda'_2=u'_1-s+t$. Expanding $4\Delta_{\mathrm{I}}:=4(m_u-(c(u')+c(v')-c(\lambda')))$ using $m_u=u'_1+x=2x+r_1$ yields the exact identity (Lean~4: \texttt{gl3\_unequal\_case1\_nonneg} with $(p_1,q_1,d,x,s,t)\mapsto (r_1,q_1,d,y,s,t)$)
 \[
-4\Delta_1 \;=\; (2s-t)^2 + (2x-t-1)^2 + (2t^2+2t-1) + 4(t p_1 + q_1 s + s + x d).
+4\Delta_{\mathrm{I}} \;=\; (2s-t)^2 + (2y-t-1)^2 + (2t^2+2t-1) + 4(t r_1 + q_1 s + s + y d).
 \]
-If $t\ge 1$ (an integer), $2t^2+2t-1\ge 3>0$; if $t=0$, then $(2x-1)^2-1=4x(x-1)\ge 0$ for every integer $x\ge 0$. Hence $\Delta_1\ge 0$.
-\item \textbf{Case 2a ($v'_1>u'_1$ and $y-x\le r_1$).} Set $q_1:=v'_1-u'_1>0$, $s:=\lambda'_1-v'_1\ge 0$, and $t:=(x+y)-\lambda'_3\ge 0$; then $\lambda'_2=u'_1-s+t$. If $y\le x$, then swapping $(u',v')$ reduces to Case~1 and gives $c(u')+c(v')-c(\lambda')\le m_u\le m_v$. If $d:=y-x\in [0,r_1]$, then $\tilde p_1:=r_1-d\ge 0$, and direct expansion gives
+If $t\ge 1$ (an integer), $2t^2+2t-1\ge 3>0$; if $t=0$, then $(2y-1)^2-1=4y(y-1)\ge 0$ for every integer $y\ge 0$. Hence $\Delta_{\mathrm{I}}\ge 0$, so $c(u')+c(v')-c(\lambda')\le m_u\le \max(m_u,m_v)$.
+\item \textbf{Case IIa ($y>x$ and $y-x\le r_1$).} Set $d:=y-x\ge 1$, $\tilde p_1:=r_1-d\ge 0$, $s:=\lambda'_1-v'_1\ge 0$, and $t:=(x+y)-\lambda'_3\ge 0$; then $\lambda'_2=u'_1-s+t$. Expanding $4\Delta_{\mathrm{IIa}}:=4(m_v-(c(u')+c(v')-c(\lambda')))$ using $m_v=v'_1+y=u'_1+q_1+x+d$ yields
 \[
-4\bigl(m_v-(c(u')+c(v')-c(\lambda'))\bigr) \;=\; (2s-t)^2 + (2x-t-1)^2 + (2t^2+2t-1) + 4(t\tilde p_1 + q_1 s + s + q_1 + x d) \;\ge\; 0
+4\Delta_{\mathrm{IIa}} \;=\; (2s-t)^2 + (2x-t-1)^2 + (2t^2+2t-1) + 4(t\tilde p_1 + q_1 s + s + q_1 + x d) \;\ge\; 0
 \]
-by the exact same argument on $t=0$ vs.\ $t\ge 1$ (notice the extra $+4q_1>0$).
-\item \textbf{Case 2b ($v'_1>u'_1$ and $y-x>r_1$).} Write $y-x=r_1+\delta$ with $\delta\ge 1$. Since $v'_1\ge y=u'_1+\delta$, we have $q_1:=v'_1-u'_1=\delta+p_2$ with $p_2\ge 0$. Using the sharper Weyl inequality $\lambda'_3\le u'_1$, set $s:=\lambda'_1-v'_1\ge 0$ and $\tau:=u'_1-\lambda'_3\ge 0$; then $\lambda'_2=x+y-s+\tau$. Expanding $\Delta_{2b}:=m_v-(c(u')+c(v')-c(\lambda'))$ gives the pure real sum-of-squares identity (Lean~4: \texttt{gl3\_unequal\_case2b\_nonneg})
+by the exact same argument on $t=0$ vs.\ $t\ge 1$ (Lean~4: \texttt{gl3\_unequal\_case1\_nonneg} plus $4q_1\ge 0$). Hence $c(u')+c(v')-c(\lambda')\le m_v\le \max(m_u,m_v)$.
+\item \textbf{Case IIb ($y>x$ and $y-x>r_1$).} Write $y-x=r_1+\delta$ with $\delta\ge 1$. Since $v'_1\ge y=u'_1+\delta$, we have $q_1=v'_1-u'_1=\delta+p_2$ with $p_2\ge 0$. Using the sharper Weyl inequality $\lambda'_3\le u'_1$, set $s:=\lambda'_1-v'_1\ge 0$ and $\tau:=u'_1-\lambda'_3\ge 0$; then $\lambda'_2=x+y-s+\tau$. Expanding $\Delta_{\mathrm{IIb}}:=m_v-(c(u')+c(v')-c(\lambda'))$ gives the pure real sum-of-squares identity (Lean~4: \texttt{gl3\_unequal\_case2b\_nonneg})
 \[
-\Delta_{2b} \;=\; \frac{1}{2}(s-\tau)^2 + \frac{1}{2}(s-x)^2 + \frac{1}{2}(\tau+x)^2 + \delta\tau + \delta x + 2\delta + p_2 s + p_2 + r_1 x + s + \tau \;\ge\; 0.
+\Delta_{\mathrm{IIb}} \;=\; \frac{1}{2}(s-\tau)^2 + \frac{1}{2}(s-x)^2 + \frac{1}{2}(\tau+x)^2 + \delta\tau + \delta x + 2\delta + p_2 s + p_2 + r_1 x + s + \tau \;\ge\; 0.
 \]
+Hence $c(u')+c(v')-c(\lambda')\le m_v\le \max(m_u,m_v)$.
 \end{itemize}
-In all cases $c(u)+c(v)-c(\lambda)\le \max(m_u,m_v)\le \max(a,b)$, proving $\OPT^{(3)}(K_{a,b})\le \frac{ab+\max(a,b)}{2}$. For $a=b=m$, equality $\OPT^{(3)}(K_{m,m})=\frac{m(m+1)}{2}$ is attained by $u=v=(m,0,0)$ and $\lambda=(m,m,0)$ (which already lives in $(\mathbb{C}^2)^{\otimes 2m}$).
+In all three exhaustive cases $c(u)+c(v)-c(\lambda)\le \max(m_u,m_v)\le \max(a,b)$, proving $\OPT^{(3)}(K_{a,b})\le \frac{ab+\max(a,b)}{2}$. For $a=b=m$, equality $\OPT^{(3)}(K_{m,m})=\frac{m(m+1)}{2}$ is attained by $u=v=(m,0,0)$ and $\lambda=(m,m,0)$ (which already lives in $(\mathbb{C}^2)^{\otimes 2m}$).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bipartite}(b) (Exact All-$d$ Law on $K_{d-1,d-1}$)]
@@ -469,7 +470,7 @@ In both regimes $2(c(\mu)+c(\nu)-c(\lambda))\le m^2+(m\bmod 2)=2\lceil m^2/2\rce
 
 \section{Dual Zero-Float and Lean~4.36.0 Formal Verification}
 
-Every numerical inequality, rational density matrix, concavity bound, cycle decomposition, and bipartite identity in this paper is independently certified by two machine-checked artifacts archived in the companion MIT repository:
+Every numerical inequality, rational density matrix, concavity bound, cycle decomposition, and bipartite identity in this paper is independently certified by two machine-checked artifacts archived in the public MIT companion repository \url{https://github.com/lluiseriksson/quantum-max-d-cut-breaking-two-thirds} (tag \texttt{v1.0.0}, GitHub Actions CI passing):
 \begin{enumerate}
 \item \textbf{AST-Audited Zero-Float Python Verifier (\texttt{verify\_zero\_float.py}):} Uses strictly standard-library \texttt{fractions.Fraction} and \texttt{math.isqrt} arithmetic (\texttt{ast}, \texttt{fractions}, \texttt{math.isqrt}, \texttt{sys} only; self-audited via Python's AST for zero float literals and zero \texttt{float()} calls). It derives a $10+$-digit rational enclosure for $\pi$ from Machin's alternating Gregory--Leibniz series, bounds $\arcsin(x)$ and $\arcsin^2(x)$ via exact geometric tails on $|x|\le 1/2$, certifies the exact derivative $g_1'(t)+g_2'(t)>0$ on $[0,1/4]$ and across all six dyadic subintervals of $[-1/2,0]$ (min margin $>271/10000$), verifies all three Specht Gram-SOS certificates ($R_{C_4},R_{P_4},R_{C_5}^{(4)}$), verifies the $d=3$ and $d=4$ $M_A/M_B$ bounds, and confirms $F(h)>0$ at $h\in \{0,\frac{1}{2},1\}$ for $\alpha_3=\frac{67079}{100000}>\frac{2}{3}$.
 \item \textbf{Standalone \texttt{Init}-Only Lean~4.36.0 Library (\texttt{QMaxDCutCert}):} Compiles with \texttt{-DwarningAsError=true} across $12/12$ Lake build jobs with \texttt{0 sorry} and \texttt{0 Lean.ofReduceBool}, formally verifying all $25$ audited theorems across \texttt{SpechtBlocks.lean}, \texttt{MatchingAndRatios.lean}, \texttt{BipartiteSpectra.lean}, and \texttt{LocalBlockBarrier.lean}. In particular, \texttt{su3\_exact\_derivative\_six\_subintervals\_cert} and \texttt{su3\_minimax\_three\_vertices\_cert} are completely axiom-free.
@@ -524,8 +525,8 @@ E_{\mathrm{FJ}}^{(3)}\!\left(-\frac{1}{2}\right) \ge \frac{418004}{10^6}.
 \]
 With $\lambda=\frac{9384}{100000}$ and $\alpha_3=\frac{67079}{100000}>\frac{2}{3}$, exact integer verification in Lean~4 (\texttt{su3\_minimax\_three\_vertices\_cert}) certifies $F(0)>0$, $F(\frac{1}{2})>0$, and $F(1)>0$:
 \begin{align*}
-h = \tfrac{1}{2}:\quad & 6(9384)(355310) + 2(90616)(10^6) \;=\; 201237774240 \;>\; 201237000000 \;=\; 3(67079)(10^6),\\
-h = 1:\quad & 33(9384)(418004) + 23(90616)(10^6) \;=\; 2213610774688 \;>\; 2213607000000 \;=\; 33(67079)(10^6).
+h = \tfrac{1}{2}:\quad & 6(9384)(355310) + 2(90616)(10^6) \;=\; 201237374240 \;>\; 201237000000 \;=\; 3(67079)(10^6),\\
+h = 1:\quad & 33(9384)(418004) + 23(90616)(10^6) \;=\; 2213612134688 \;>\; 2213607000000 \;=\; 33(67079)(10^6).
 \end{align*}
 
 \subsection{Six-Subinterval Exact Derivative Certificate for Strict Concavity}
