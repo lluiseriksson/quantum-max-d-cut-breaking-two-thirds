@@ -1,0 +1,7 @@
+name = "QMaxDCutCert"
+version = "0.1.0"
+defaultTargets = ["QMaxDCutCert"]
+
+[[lean_lib]]
+name = "QMaxDCutCert"
+moreLeanArgs = ["-DwarningAsError=true"]

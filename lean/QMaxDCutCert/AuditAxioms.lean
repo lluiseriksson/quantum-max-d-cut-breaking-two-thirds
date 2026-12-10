@@ -1,0 +1,27 @@
+import QMaxDCutCert
+
+#print axioms QMaxDCutCert.sosForm_nonneg
+#print axioms QMaxDCutCert.R_C4_gram_exact
+#print axioms QMaxDCutCert.R_C4_edges_and_chords
+#print axioms QMaxDCutCert.R_P4_gram_exact
+#print axioms QMaxDCutCert.R_P4_edges_and_chords
+#print axioms QMaxDCutCert.R_C5_gram_exact
+#print axioms QMaxDCutCert.R_C5_edges_and_chords
+#print axioms QMaxDCutCert.simple_2matching_integrality_6_7
+#print axioms QMaxDCutCert.su3_all_cycles_surplus_ge_two_fifths
+#print axioms QMaxDCutCert.su3_half_integral_c3_exact
+#print axioms QMaxDCutCert.su4_all_cycles_cap_ge_two_thirds
+#print axioms QMaxDCutCert.su4_half_integral_f4_exact
+#print axioms QMaxDCutCert.su4_alpha4_ge_five_eighths
+#print axioms QMaxDCutCert.su3_exact_derivative_six_subintervals_cert
+#print axioms QMaxDCutCert.su3_minimax_three_vertices_cert
+#print axioms QMaxDCutCert.gl3_kmm_gap_nonneg
+#print axioms QMaxDCutCert.gl3_unequal_case1_nonneg
+#print axioms QMaxDCutCert.gl3_unequal_case2b_nonneg
+#print axioms QMaxDCutCert.kdd_regime1_small_a
+#print axioms QMaxDCutCert.kdd_regime1_large_a
+#print axioms QMaxDCutCert.kdd_regime2_karamata_truncation
+#print axioms QMaxDCutCert.local_block_barrier_general
+#print axioms QMaxDCutCert.slater_block_barrier_high_girth
+#print axioms QMaxDCutCert.arboricity_dichotomy_identity
+#print axioms QMaxDCutCert.forest_three_quarters_law
